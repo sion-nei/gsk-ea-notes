@@ -356,7 +356,7 @@ table.notes-table tr:last-child td {
 }
 
 .detail-en {
-  background: var(--bg);
+  background: var(--surface-panel);
   border: 1px solid var(--border);
   border-radius: var(--s-2);
   padding: var(--s-2) var(--s-3);
@@ -440,7 +440,7 @@ body.modal-open {
   width: 100%;
   max-width: 520px;
   max-height: 80vh;
-  background: var(--surface-panel);
+  background: var(--bg);
   border-radius: var(--s-3);
   box-shadow: 0 16px 40px rgba(28, 25, 23, 0.2);
   display: flex;

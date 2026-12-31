@@ -42,6 +42,7 @@
     if (subtopicName) titleParts.push(subtopicName);
     if (currentLabel) titleParts.push(currentLabel);
     const fullTopic = titleParts.join(" › ");
+    const shortTitle = subtopicName || topic.title;
 
     if (block.type === "callout" || block.type === "list" || block.type === "ordered") {
       const isCallout = block.type === "callout";
@@ -65,6 +66,7 @@
       const group = {
         chapter: chapter.title,
         topic: fullTopic,
+        shortTitle,
         ordered: block.type === "ordered",
         items: block.items
       };
@@ -118,6 +120,7 @@
       makeClickable(wrap, {
         chapter: chapter.title,
         topic: fullTopic,
+        shortTitle,
         ordered: false,
         items: block.rows
       });
@@ -221,7 +224,7 @@
     detailPanel.scrollTop = 0;
 
     if (isPopupViewport()) {
-      modalTopic.textContent = `${group.chapter} · ${group.topic}`;
+      modalTopic.textContent = group.shortTitle;
       modalBody.innerHTML = buildDetailHTML(group, false);
       if (modalBackdrop.hidden) {
         lockedScrollY = window.scrollY;
