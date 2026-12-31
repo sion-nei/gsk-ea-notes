@@ -239,7 +239,4 @@
   });
 
   renderNotes();
-  if (allEntries.length > 0 && !isPopupViewport()) {
-    selectEntry(0, false);
-  }
 })();

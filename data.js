@@ -148,7 +148,7 @@ window.GSK_DATA = [
             type: "callout",
             items: [
               {
-                en: "Lightweight is the weight of the ship <mark>without cargo, fuel, lubricating oil, ballast water, fresh water, feed water, consumable stores, passengers, crew and their effects, but including liquids in piping</mark>.",
+                en: "Lightweight is the weight of the ship <mark>without</mark> cargo, fuel, lubricating oil, ballast water, fresh water, feed water, consumable stores, passengers, crew and their effects, <mark>but including liquids in piping</mark>.",
                 zh: "空船重量是指船舶在不載貨物、燃油、滑油、壓載水、淡水、鍋爐給水、消耗性物料、旅客、船員及其行李物品時的重量，但包括管路系統內的液體。",
                 explain: "即「空船淨重」（船體＋主機＋固定設備）。最後一句「包括管路內的液體（liquids in piping）」是經典考點，千萬別漏背。",
                 ref: "01_Nautical_Terminology_Notes_2026.pdf · p. 28"
@@ -160,7 +160,7 @@ window.GSK_DATA = [
             type: "callout",
             items: [
               {
-                en: "Deadweight is the total <mark>weight a ship can carry</mark>, including cargo, fuel, <mark>ballast water</mark>, fresh water, stores, passengers, crew and their effects.",
+                en: "Deadweight is the <mark>total weight a ship can carry</mark>, including cargo, fuel, ballast water, fresh water, stores, passengers, crew and their effects.",
                 zh: "載重量是指船舶能夠承載的總重量，包括貨物、燃油、壓載水、淡水、物料、旅客、船員及其行李物品。",
                 explain: "注意 DWT 不是只有貨物，而是船上所有「可變動的載重」（貨、油、水、壓載水、人、物料）加起來的總重量。",
                 ref: "01_Nautical_Terminology_Notes_2026.pdf · p. 28"
@@ -312,19 +312,19 @@ window.GSK_DATA = [
                 ref: "05_Anchor_and_OOW_Duties_Notes_2026.pdf · p. 36 (p. 90)"
               },
               {
-                en: "Miss expected <mark>land, marks, or water depth (soundings)</mark> on time.",
+                en: "<mark>Miss expected</mark> land, marks, or water depth (<mark>soundings</mark>) on time.",
                 zh: "到了預計時間卻未能見到陸地、航標，或未能測得預期水深。",
                 explain: "「該見不見」代表船舶可能已經偏離計劃航線或船位定位出錯。",
                 ref: "05_Anchor_and_OOW_Duties_Notes_2026.pdf · p. 36 (p. 90)"
               },
               {
-                en: "Unexpectedly see <mark>land, marks, or a change in water depth (soundings)</mark>.",
+                en: "<mark>Unexpectedly see</mark> land, marks, or a <mark>change in water depth (soundings)</mark>.",
                 zh: "意外見到陸地、航標，或水深出現突變。",
                 explain: "「不該見卻見」或水深突然變淺是最直接的擱淺警號，必須立刻叫船長並準備避險。",
                 ref: "05_Anchor_and_OOW_Duties_Notes_2026.pdf · p. 36 (p. 90)"
               },
               {
-                en: "<mark>Breakdown</mark> of <mark>engines, steering gear, or key navigation / radio equipment</mark>.",
+                en: "<mark>Breakdown of engines, steering gear, or key navigation / radio equipment</mark>.",
                 zh: "主機、舵機，或任何重要助航／無線電設備發生故障。",
                 explain: "失去動力、失去轉向或助航儀器／GMDSS 失靈都屬於重大航行風險（老師在 p. 36 特別標黃了 radio equipment）。",
                 ref: "05_Anchor_and_OOW_Duties_Notes_2026.pdf · p. 36 (p. 90)"
@@ -902,7 +902,7 @@ window.GSK_DATA = [
                 ref: "04_Theory_of_Ship_Handling_Notes_2026.pdf · p. 36"
               },
               {
-                cells: ["<b>Power</b>", "Develops <mark>full power</mark>", "Does <b>not</b> develop full power"],
+                cells: ["<b>Power</b>", "Develops <mark>full power</mark>", "Does <mark>not</mark> develop full power"],
                 en: "Power: Trimmed by the stern develops maximum power; trimmed by the head does not develop full power.",
                 zh: "推進功率：艉傾時可發揮最大功率；艏傾時無法發揮全部功率。",
                 explain: "艉傾讓螺旋槳完全深浸水中、效率最高；艏傾會讓船尾抬高、螺旋槳浸水不足甚至空轉。",

@@ -31,13 +31,9 @@ mark {
   font-weight: 600;
 }
 
-/* Minimal Top Bar */
+/* Minimal Top Bar (non-sticky) */
 .topbar {
-  position: sticky;
-  top: 0;
-  z-index: 30;
-  background: rgba(255, 255, 255, 0.94);
-  backdrop-filter: blur(8px);
+  background: var(--bg);
   border-bottom: 1px solid var(--border);
 }
 
@@ -281,8 +277,8 @@ table.notes-table tbody tr:hover {
 /* Right-Side Panel (Desktop & iPad Landscape >= 960px) */
 .detail-panel {
   position: sticky;
-  top: 74px;
-  max-height: calc(100vh - 96px);
+  top: 24px;
+  max-height: calc(100vh - 48px);
   overflow-y: auto;
 }
 
