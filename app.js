@@ -1,5 +1,6 @@
 (() => {
   const notesContainer = document.getElementById("notesContainer");
+  const detailPanel = document.getElementById("detailPanel");
   const panelContent = document.getElementById("panelContent");
   const modalBackdrop = document.getElementById("modalBackdrop");
   const modalTopic = document.getElementById("modalTopic");
@@ -217,12 +218,11 @@
 
   function openGroup(group) {
     panelContent.innerHTML = buildDetailHTML(group, true);
-    panelContent.scrollTop = 0;
+    detailPanel.scrollTop = 0;
 
     if (isPopupViewport()) {
       modalTopic.textContent = `${group.chapter} · ${group.topic}`;
       modalBody.innerHTML = buildDetailHTML(group, false);
-      modalBody.scrollTop = 0;
       if (modalBackdrop.hidden) {
         lockedScrollY = window.scrollY;
         document.documentElement.classList.add("modal-open");
@@ -230,6 +230,10 @@
         document.body.style.top = `-${lockedScrollY}px`;
       }
       modalBackdrop.hidden = false;
+      modalBody.scrollTop = 0;
+      requestAnimationFrame(() => {
+        modalBody.scrollTop = 0;
+      });
     }
   }
 
