@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GSK EA Notes — Interactive Study Guide</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-title">GSK EA Notes</span>
+        <span class="brand-sub">TRN4211 · 點擊任何英文句子查看直譯、解釋及講義頁碼</span>
+      </div>
+      <div class="controls">
+        <nav class="chapter-nav" id="chapterNav" aria-label="Chapters"></nav>
+        <button id="memorizeToggle" class="filter-btn" type="button" aria-pressed="false">
+          💡 只看要背
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="layout">
+    <main class="notes-col" id="notesContainer">
+      <!-- Rendered by app.js -->
+    </main>
+
+    <!-- Desktop / iPad Landscape Right Panel (>= 960px) -->
+    <aside class="detail-panel" id="detailPanel" aria-label="Sentence explanation panel">
+      <div class="panel-card" id="panelContent">
+        <div class="panel-empty">
+          <div class="panel-empty-icon">👆</div>
+          <p class="panel-empty-title">點擊左邊任何英文句子</p>
+          <p class="panel-empty-desc">這裡會顯示該句的<strong>中文書面語直譯</strong>、<strong>海事解釋</strong>，以及對應的<strong>講義頁碼</strong>。</p>
+          <p class="panel-empty-hint">💡 灰色底框代表你標記的「要背重點」。支援鍵盤 ↑ / ↓ 逐句切換。</p>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- iPad Portrait & Mobile Popup (< 960px) -->
+  <div class="modal-backdrop" id="modalBackdrop" hidden>
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modalTopic">
+      <div class="modal-header">
+        <span class="modal-topic" id="modalTopic"></span>
+        <button class="modal-close" id="modalClose" type="button" aria-label="關閉">✕</button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
