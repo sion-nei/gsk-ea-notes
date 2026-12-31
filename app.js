@@ -249,14 +249,17 @@
     window.scrollTo(0, lockedScrollY);
   }
 
-  modalClose.addEventListener("click", closeModal);
+  modalClose.addEventListener("click", (e) => {
+    e.stopPropagation();
+    closeModal();
+  });
   modalBackdrop.addEventListener("click", (e) => {
     if (e.target === modalBackdrop) closeModal();
   });
   modalBackdrop.addEventListener(
     "touchmove",
     (e) => {
-      if (!modalBody.contains(e.target)) {
+      if (e.target === modalBackdrop) {
         e.preventDefault();
       }
     },
