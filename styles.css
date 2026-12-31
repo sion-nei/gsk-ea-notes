@@ -368,6 +368,18 @@ table.notes-table tbody tr:hover {
   margin-top: 14px;
 }
 
+html.modal-open {
+  overflow: hidden;
+}
+
+body.modal-open {
+  position: fixed;
+  left: 0;
+  right: 0;
+  width: 100%;
+  overflow: hidden;
+}
+
 /* Modal Popup (iPad Portrait & Mobile < 960px) */
 .modal-backdrop {
   position: fixed;
@@ -378,6 +390,8 @@ table.notes-table tbody tr:hover {
   align-items: center;
   justify-content: center;
   padding: 16px;
+  overscroll-behavior: contain;
+  touch-action: none;
 }
 
 .modal-backdrop[hidden] {
@@ -436,6 +450,9 @@ table.notes-table tbody tr:hover {
 .modal-body {
   padding: 16px;
   overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+  touch-action: pan-y;
 }
 
 /* iPad Portrait (<= 959px) & Mobile -> Popup */

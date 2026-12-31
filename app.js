@@ -7,6 +7,7 @@
   const modalClose = document.getElementById("modalClose");
 
   const allEntries = [];
+  let lockedScrollY = 0;
 
   const isPopupViewport = () => window.matchMedia("(max-width: 959px)").matches;
 
@@ -211,20 +212,38 @@
     if (openPopupIfMobile && isPopupViewport()) {
       modalTopic.textContent = `${entry.chapter} · ${entry.topic}`;
       modalBody.innerHTML = buildDetailHTML(entry, false);
+      if (modalBackdrop.hidden) {
+        lockedScrollY = window.scrollY;
+        document.documentElement.classList.add("modal-open");
+        document.body.classList.add("modal-open");
+        document.body.style.top = `-${lockedScrollY}px`;
+      }
       modalBackdrop.hidden = false;
-      document.body.style.overflow = "hidden";
     }
   }
 
   function closeModal() {
+    if (modalBackdrop.hidden) return;
     modalBackdrop.hidden = true;
-    document.body.style.overflow = "";
+    document.documentElement.classList.remove("modal-open");
+    document.body.classList.remove("modal-open");
+    document.body.style.top = "";
+    window.scrollTo(0, lockedScrollY);
   }
 
   modalClose.addEventListener("click", closeModal);
   modalBackdrop.addEventListener("click", (e) => {
     if (e.target === modalBackdrop) closeModal();
   });
+  modalBackdrop.addEventListener(
+    "touchmove",
+    (e) => {
+      if (!modalBody.contains(e.target)) {
+        e.preventDefault();
+      }
+    },
+    { passive: false }
+  );
 
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape" && !modalBackdrop.hidden) {
