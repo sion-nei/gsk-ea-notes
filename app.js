@@ -6,12 +6,23 @@
   const modalBody = document.getElementById("modalBody");
   const modalClose = document.getElementById("modalClose");
 
-  const allEntries = [];
   let lockedScrollY = 0;
-
   const isPopupViewport = () => window.matchMedia("(max-width: 959px)").matches;
 
-  function renderBlock(block, chapter, topic, subtopicName) {
+  function makeClickable(el, group) {
+    el.classList.add("clickable-group");
+    el.tabIndex = 0;
+    el.setAttribute("role", "button");
+    el.addEventListener("click", () => openGroup(group));
+    el.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        openGroup(group);
+      }
+    });
+  }
+
+  function renderBlock(block, chapter, topic, subtopicName, currentLabel) {
     if (block.type === "label") {
       const lbl = document.createElement("div");
       lbl.className = "subtopic-label";
@@ -26,48 +37,50 @@
       return wrap;
     }
 
+    const titleParts = [topic.title];
+    if (subtopicName) titleParts.push(subtopicName);
+    if (currentLabel) titleParts.push(currentLabel);
+    const fullTopic = titleParts.join(" › ");
+
     if (block.type === "callout" || block.type === "list" || block.type === "ordered") {
       const isCallout = block.type === "callout";
       const ul = document.createElement("ul");
       ul.className = "sentence-list";
 
       block.items.forEach((item, idx) => {
-        const entryIndex = allEntries.length;
         const li = document.createElement("li");
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "sentence-btn";
-        btn.dataset.index = String(entryIndex);
+        li.className = "sentence-item";
 
         const showBullet = !(isCallout && block.items.length === 1);
         const marker = block.type === "ordered" ? `${idx + 1}.` : "•";
 
-        btn.innerHTML = showBullet
+        li.innerHTML = showBullet
           ? `<span class="sentence-bullet">${marker}</span><span class="sentence-text">${item.en}</span>`
           : `<span class="sentence-text">${item.en}</span>`;
 
-        btn.addEventListener("click", () => selectEntry(entryIndex, true));
-        li.appendChild(btn);
         ul.appendChild(li);
-
-        allEntries.push({
-          chapter: chapter.title,
-          topic: subtopicName ? `${topic.title} › ${subtopicName}` : topic.title,
-          en: item.en,
-          zh: item.zh,
-          explain: item.explain,
-          ref: item.ref,
-          el: btn
-        });
       });
+
+      const group = {
+        chapter: chapter.title,
+        topic: fullTopic,
+        ordered: block.type === "ordered",
+        items: block.items
+      };
 
       if (isCallout) {
         const box = document.createElement("div");
         box.className = "memorize-box";
         box.appendChild(ul);
+        makeClickable(box, group);
         return box;
       }
-      return ul;
+
+      const listBox = document.createElement("div");
+      listBox.className = "list-group";
+      listBox.appendChild(ul);
+      makeClickable(listBox, group);
+      return listBox;
     }
 
     if (block.type === "table") {
@@ -89,37 +102,24 @@
 
       const tbody = document.createElement("tbody");
       block.rows.forEach((row) => {
-        const entryIndex = allEntries.length;
         const tr = document.createElement("tr");
-        tr.dataset.index = String(entryIndex);
-        tr.tabIndex = 0;
         row.cells.forEach((cell) => {
           const td = document.createElement("td");
           td.innerHTML = cell;
           tr.appendChild(td);
         });
-        tr.addEventListener("click", () => selectEntry(entryIndex, true));
-        tr.addEventListener("keydown", (e) => {
-          if (e.key === "Enter" || e.key === " ") {
-            e.preventDefault();
-            selectEntry(entryIndex, true);
-          }
-        });
         tbody.appendChild(tr);
-
-        allEntries.push({
-          chapter: chapter.title,
-          topic: subtopicName ? `${topic.title} › ${subtopicName}` : topic.title,
-          en: row.en,
-          zh: row.zh,
-          explain: row.explain,
-          ref: row.ref,
-          el: tr
-        });
       });
 
       table.appendChild(tbody);
       wrap.appendChild(table);
+
+      makeClickable(wrap, {
+        chapter: chapter.title,
+        topic: fullTopic,
+        ordered: false,
+        items: block.rows
+      });
       return wrap;
     }
 
@@ -147,15 +147,16 @@
         }`;
         topicEl.appendChild(h2);
 
-        // Group blocks cleanly under subheadings when present (e.g. Tonnage Measurements)
         let currentSubgroup = null;
         let currentSubName = null;
+        let currentLabel = null;
 
         topic.blocks.forEach((block) => {
           if (block.type === "subheading") {
             currentSubgroup = document.createElement("div");
             currentSubgroup.className = "subtopic-group";
             currentSubName = block.text;
+            currentLabel = null;
             const h3 = document.createElement("h3");
             h3.className = "subtopic-heading";
             h3.textContent = block.text;
@@ -164,7 +165,11 @@
             return;
           }
 
-          const node = renderBlock(block, chapter, topic, currentSubName);
+          if (block.type === "label") {
+            currentLabel = block.text;
+          }
+
+          const node = renderBlock(block, chapter, topic, currentSubName, currentLabel);
           if (!node) return;
           if (currentSubgroup) {
             currentSubgroup.appendChild(node);
@@ -180,31 +185,44 @@
     });
   }
 
-  function buildDetailHTML(entry, includePath) {
+  function buildDetailHTML(group, includePath) {
+    const uniqueRefs = [...new Set(group.items.map((item) => item.ref).filter(Boolean))];
+    const isSingle = group.items.length === 1;
+
+    const itemsHTML = group.items
+      .map((item, idx) => {
+        const prefix = !isSingle ? (group.ordered ? `${idx + 1}. ` : "• ") : "";
+        return `
+          <div class="detail-item">
+            <div class="detail-en">${prefix}${item.en}</div>
+            <div class="detail-block">
+              <div class="detail-label">中文書面語直譯</div>
+              <p class="detail-zh">${item.zh}</p>
+            </div>
+            <div class="detail-block">
+              <div class="detail-label">解釋</div>
+              <p class="detail-explain">${item.explain}</p>
+            </div>
+          </div>
+        `;
+      })
+      .join("");
+
     return `
-      ${includePath ? `<div class="detail-path">${entry.chapter} · ${entry.topic}</div>` : ""}
-      <div class="detail-en">${entry.en}</div>
-      <div class="detail-block">
-        <div class="detail-label">中文書面語直譯</div>
-        <p class="detail-zh">${entry.zh}</p>
-      </div>
-      <div class="detail-block">
-        <div class="detail-label">解釋</div>
-        <p class="detail-explain">${entry.explain}</p>
-      </div>
-      <div class="detail-ref">出處：${entry.ref}</div>
+      ${includePath ? `<div class="detail-path">${group.chapter} · ${group.topic}</div>` : ""}
+      <div class="detail-items">${itemsHTML}</div>
+      <div class="detail-ref">出處：${uniqueRefs.join(" ｜ ")}</div>
     `;
   }
 
-  function selectEntry(index, openPopupIfMobile) {
-    const entry = allEntries[index];
-    if (!entry) return;
+  function openGroup(group) {
+    panelContent.innerHTML = buildDetailHTML(group, true);
+    panelContent.scrollTop = 0;
 
-    panelContent.innerHTML = buildDetailHTML(entry, true);
-
-    if (openPopupIfMobile && isPopupViewport()) {
-      modalTopic.textContent = `${entry.chapter} · ${entry.topic}`;
-      modalBody.innerHTML = buildDetailHTML(entry, false);
+    if (isPopupViewport()) {
+      modalTopic.textContent = `${group.chapter} · ${group.topic}`;
+      modalBody.innerHTML = buildDetailHTML(group, false);
+      modalBody.scrollTop = 0;
       if (modalBackdrop.hidden) {
         lockedScrollY = window.scrollY;
         document.documentElement.classList.add("modal-open");
