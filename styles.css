@@ -346,11 +346,11 @@ table.notes-table tr:last-child td {
 .detail-items {
   display: flex;
   flex-direction: column;
-  gap: var(--s-4);
+  gap: var(--s-6);
 }
 
 .detail-item {
-  padding-bottom: var(--s-4);
+  padding-bottom: var(--s-6);
   border-bottom: 1px solid var(--border);
 }
 
@@ -365,13 +365,13 @@ table.notes-table tr:last-child td {
   border-radius: var(--s-2);
   padding: var(--s-2) var(--s-3);
   font-size: 0.875rem;
-  line-height: 1.45;
+  line-height: 1.4;
   color: var(--text);
-  margin-bottom: var(--s-3);
+  margin-bottom: var(--s-4);
 }
 
 .detail-block {
-  margin-bottom: var(--s-2);
+  margin-bottom: var(--s-4);
 }
 
 .detail-block:last-child {
@@ -389,14 +389,14 @@ table.notes-table tr:last-child td {
 .detail-zh {
   font-size: 0.9375rem;
   font-weight: 600;
-  line-height: 1.55;
+  line-height: 1.38;
   color: var(--text);
   margin: 0;
 }
 
 .detail-explain {
   font-size: 0.875rem;
-  line-height: 1.55;
+  line-height: 1.38;
   color: var(--text-secondary);
   margin: 0;
 }
