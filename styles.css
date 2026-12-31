@@ -102,7 +102,7 @@ mark {
   min-width: 0;
   display: flex;
   flex-direction: column;
-  gap: var(--s-16);
+  gap: var(--s-12);
 }
 
 .chapter-title {
@@ -148,6 +148,10 @@ mark {
   display: flex;
   flex-direction: column;
   gap: var(--s-2);
+}
+
+.subtopic-group + .subtopic-group {
+  margin-top: var(--s-3);
 }
 
 .subtopic-heading {
@@ -516,6 +520,6 @@ body.modal-open {
   }
 
   .chapter {
-    gap: var(--s-12);
+    gap: var(--s-8);
   }
 }
