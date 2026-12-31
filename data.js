@@ -446,9 +446,9 @@ window.GSK_DATA = [
             type: "callout",
             items: [
               {
-                en: "One shackle (one shot) of anchor chain is <mark>15 fathoms (27.5 metres)</mark> long, joined together by a <mark>red detachable link (kenter / lugless joining shackle)</mark>.",
-                zh: "一節錨鏈（one shackle / one shot）長 15 英尋（27.5 米），各節之間以紅色可拆卸鏈環（肯特卸扣／無檔連接卸扣）連接。",
-                explain: "標準每節錨鏈固定為 27.5 米（15 × 1.83 m），接駁處的紅色連接環（Kenter shackle）讓船員能一眼看到放出了幾節鏈。",
+                en: "One shackle (one shot) of anchor chain is <mark>27.5 metres</mark> long, joined together by a <mark>red detachable link (kenter / lugless joining shackle)</mark>.",
+                zh: "一節錨鏈（one shackle / one shot）長 27.5 米，各節之間以紅色可拆卸鏈環（肯特卸扣／無檔連接卸扣）連接。",
+                explain: "標準每節錨鏈固定為 27.5 米，接駁處的紅色連接環（Kenter shackle）讓船員能一眼看到放出了幾節鏈。",
                 ref: "05_Anchor_and_OOW_Duties_Notes_2026.pdf · p. 2, p. 4 & p. 14"
               },
               {
