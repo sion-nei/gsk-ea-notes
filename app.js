@@ -200,11 +200,11 @@
           <div class="detail-item">
             <div class="detail-en">${prefix}${item.en}</div>
             <div class="detail-block">
-              <div class="detail-label">中文書面語直譯</div>
+              <div class="detail-label">中譯</div>
               <p class="detail-zh">${item.zh}</p>
             </div>
             <div class="detail-block">
-              <div class="detail-label">解釋</div>
+              <div class="detail-label">說明</div>
               <p class="detail-explain">${item.explain}</p>
             </div>
           </div>
