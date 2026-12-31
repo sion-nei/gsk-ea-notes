@@ -7,9 +7,7 @@
   --text-muted: #71717a;
   --orange: #c25e00;
   --yellow-bg: #fef08a;
-  --hover-bg: rgba(24, 24, 27, 0.035);
-  --active-bg: rgba(24, 24, 27, 0.065);
-  --active-bar: #18181b;
+  --hover-bg: rgba(24, 24, 27, 0.04);
 }
 
 * {
@@ -203,12 +201,6 @@ mark {
   color: var(--text);
 }
 
-.sentence-btn.is-active {
-  background: var(--active-bg);
-  color: var(--text);
-  box-shadow: inset 3px 0 0 var(--active-bar);
-}
-
 .sentence-btn:focus-visible {
   outline: 2px solid #a1a1aa;
   outline-offset: 1px;
@@ -219,10 +211,6 @@ mark {
   color: #a1a1aa;
   font-weight: 600;
   min-width: 14px;
-}
-
-.sentence-btn.is-active .sentence-bullet {
-  color: var(--text);
 }
 
 .sentence-text {
@@ -288,18 +276,6 @@ table.notes-table tbody tr {
 
 table.notes-table tbody tr:hover {
   background: var(--hover-bg);
-}
-
-table.notes-table tbody tr.is-active {
-  background: var(--active-bg);
-}
-
-table.notes-table tbody tr.is-active td {
-  color: var(--text);
-}
-
-table.notes-table tbody tr.is-active td:first-child {
-  box-shadow: inset 3px 0 0 var(--active-bar);
 }
 
 /* Right-Side Panel (Desktop & iPad Landscape >= 960px) */

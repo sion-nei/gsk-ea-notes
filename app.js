@@ -7,7 +7,6 @@
   const modalClose = document.getElementById("modalClose");
 
   const allEntries = [];
-  let activeIndex = -1;
 
   const isPopupViewport = () => window.matchMedia("(max-width: 959px)").matches;
 
@@ -204,13 +203,8 @@
   }
 
   function selectEntry(index, openPopupIfMobile) {
-    if (activeIndex >= 0 && allEntries[activeIndex]) {
-      allEntries[activeIndex].el.classList.remove("is-active");
-    }
-    activeIndex = index;
     const entry = allEntries[index];
     if (!entry) return;
-    entry.el.classList.add("is-active");
 
     panelContent.innerHTML = buildDetailHTML(entry, true);
 
