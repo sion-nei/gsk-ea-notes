@@ -21,7 +21,7 @@
     if (block.type === "image") {
       const wrap = document.createElement("figure");
       wrap.className = "diagram-wrap";
-      wrap.innerHTML = `<img src="${block.src}" alt="${block.alt}" loading="lazy" />`;
+      wrap.innerHTML = `<img src="${block.src}" alt="${block.alt}" />`;
       return wrap;
     }
 
