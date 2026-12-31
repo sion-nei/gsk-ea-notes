@@ -14,6 +14,7 @@
   box-sizing: border-box;
 }
 
+html,
 body {
   margin: 0;
   background: var(--bg);
@@ -21,6 +22,7 @@ body {
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
   line-height: 1.65;
   -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
 }
 
 mark {
@@ -71,6 +73,7 @@ mark {
 }
 
 .notes-col {
+  min-width: 0;
   display: flex;
   flex-direction: column;
   gap: 48px;
@@ -78,6 +81,7 @@ mark {
 
 /* Level 1: Chapter */
 .chapter {
+  min-width: 0;
   display: flex;
   flex-direction: column;
   gap: 28px;
@@ -94,6 +98,7 @@ mark {
 
 /* Level 2: Topic */
 .topic-block {
+  min-width: 0;
   display: flex;
   flex-direction: column;
   gap: 10px;
@@ -116,6 +121,7 @@ mark {
 
 /* Level 3: Sub-topic (clearly subordinate to Topic) */
 .subtopic-group {
+  min-width: 0;
   margin-left: 14px;
   padding-left: 14px;
   border-left: 2px solid var(--border);
@@ -215,14 +221,17 @@ mark {
 
 /* Diagrams */
 .diagram-wrap {
+  min-width: 0;
+  max-width: 100%;
   margin: 6px 0;
   border: 1px solid var(--border);
   border-radius: 8px;
-  padding: 12px;
+  padding: 10px;
   background: #ffffff;
 }
 
 .diagram-wrap img {
+  width: 100%;
   max-width: 100%;
   height: auto;
   display: block;
@@ -231,7 +240,10 @@ mark {
 
 /* Clean Tables */
 .table-wrap {
+  min-width: 0;
+  max-width: 100%;
   overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
   margin: 4px 0;
   border: 1px solid var(--border);
   border-radius: 8px;
@@ -363,9 +375,9 @@ table.notes-table tbody tr:hover {
   z-index: 60;
   background: rgba(15, 23, 42, 0.45);
   display: flex;
-  align-items: flex-end;
+  align-items: center;
   justify-content: center;
-  padding: 14px;
+  padding: 16px;
 }
 
 .modal-backdrop[hidden] {
@@ -429,8 +441,9 @@ table.notes-table tbody tr:hover {
 /* iPad Portrait (<= 959px) & Mobile -> Popup */
 @media (max-width: 959px) {
   .layout {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     padding: 20px 16px 56px;
+    gap: 0;
   }
 
   .detail-panel {
@@ -439,11 +452,5 @@ table.notes-table tbody tr:hover {
 
   .topbar-inner {
     padding: 10px 16px;
-  }
-}
-
-@media (min-width: 600px) and (max-width: 959px) {
-  .modal-backdrop {
-    align-items: center;
   }
 }
