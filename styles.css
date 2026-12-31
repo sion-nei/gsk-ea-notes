@@ -1,16 +1,16 @@
 :root {
-  /* Color Palette — calm editorial reading tones */
-  --bg: #ffffff;
-  --surface-subtle: #f6f6f4;
-  --surface-panel: #fafaf9;
-  --border: #e7e7e3;
-  --border-strong: #d6d6d0;
+  /* Color Palette — warm pale-yellow paper tones */
+  --bg: #fbf8ef;
+  --surface-subtle: #f3eee0;
+  --surface-panel: #fdfbf5;
+  --border: #e8e1cf;
+  --border-strong: #d6ccb4;
   --text: #1c1917;
   --text-secondary: #44403c;
   --text-muted: #78716c;
   --orange: #b45309;
-  --mark-bg: #fef3c7;
-  --hover-bg: rgba(28, 25, 23, 0.045);
+  --mark-bg: #fde68a;
+  --hover-bg: rgba(120, 90, 40, 0.06);
 
   /* Strict 4px / 8px Spacing Scale */
   --s-05: 2px;
@@ -35,7 +35,7 @@ body {
   color: var(--text);
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
   font-size: 16px;
-  line-height: 1.6;
+  line-height: 1.45;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
   overflow-x: clip;
@@ -193,7 +193,7 @@ mark {
 }
 
 .memorize-box.clickable-group:hover {
-  background: #efefec;
+  background: #ece5d2;
   border-color: var(--border-strong);
 }
 
@@ -213,12 +213,12 @@ mark {
   padding: 0;
   display: flex;
   flex-direction: column;
-  gap: var(--s-2);
+  gap: var(--s-1);
 }
 
 .sentence-item {
   font-size: 0.9375rem;
-  line-height: 1.6;
+  line-height: 1.45;
   color: var(--text);
   display: flex;
   align-items: flex-start;
@@ -245,7 +245,7 @@ mark {
   border: 1px solid var(--border);
   border-radius: var(--s-2);
   padding: var(--s-3);
-  background: var(--bg);
+  background: #ffffff;
 }
 
 .diagram-wrap img {
@@ -271,7 +271,8 @@ table.notes-table {
   width: 100%;
   border-collapse: collapse;
   font-size: 0.875rem;
-  line-height: 1.55;
+  line-height: 1.4;
+  background: var(--surface-panel);
 }
 
 table.notes-table th {
@@ -341,11 +342,11 @@ table.notes-table tr:last-child td {
 .detail-items {
   display: flex;
   flex-direction: column;
-  gap: var(--s-6);
+  gap: var(--s-4);
 }
 
 .detail-item {
-  padding-bottom: var(--s-6);
+  padding-bottom: var(--s-4);
   border-bottom: 1px solid var(--border);
 }
 
@@ -360,13 +361,13 @@ table.notes-table tr:last-child td {
   border-radius: var(--s-2);
   padding: var(--s-2) var(--s-3);
   font-size: 0.875rem;
-  line-height: 1.55;
+  line-height: 1.45;
   color: var(--text);
   margin-bottom: var(--s-3);
 }
 
 .detail-block {
-  margin-bottom: var(--s-3);
+  margin-bottom: var(--s-2);
 }
 
 .detail-block:last-child {
@@ -377,20 +378,20 @@ table.notes-table tr:last-child td {
   font-size: 0.75rem;
   font-weight: 700;
   color: var(--text-muted);
-  margin-bottom: var(--s-1);
+  margin-bottom: var(--s-05);
 }
 
 .detail-zh {
   font-size: 0.9375rem;
   font-weight: 600;
-  line-height: 1.7;
+  line-height: 1.55;
   color: var(--text);
   margin: 0;
 }
 
 .detail-explain {
   font-size: 0.875rem;
-  line-height: 1.7;
+  line-height: 1.55;
   color: var(--text-secondary);
   margin: 0;
 }
@@ -439,7 +440,7 @@ body.modal-open {
   width: 100%;
   max-width: 520px;
   max-height: 80vh;
-  background: var(--bg);
+  background: var(--surface-panel);
   border-radius: var(--s-3);
   box-shadow: 0 16px 40px rgba(28, 25, 23, 0.2);
   display: flex;
