@@ -64,14 +64,7 @@
       if (isCallout) {
         const box = document.createElement("div");
         box.className = "memorize-box";
-        const icon = document.createElement("span");
-        icon.className = "memorize-icon";
-        icon.textContent = "💡";
-        const inner = document.createElement("div");
-        inner.className = "memorize-content";
-        inner.appendChild(ul);
-        box.appendChild(icon);
-        box.appendChild(inner);
+        box.appendChild(ul);
         return box;
       }
       return ul;

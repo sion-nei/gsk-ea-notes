@@ -152,22 +152,6 @@ mark {
   background: var(--surface-muted);
   border-radius: 8px;
   padding: 8px 10px;
-  display: flex;
-  align-items: flex-start;
-  gap: 8px;
-}
-
-.memorize-icon {
-  flex-shrink: 0;
-  font-size: 0.9rem;
-  line-height: 1.5;
-  padding-top: 2px;
-  user-select: none;
-}
-
-.memorize-content {
-  flex: 1;
-  min-width: 0;
 }
 
 /* Clickable Sentences */
